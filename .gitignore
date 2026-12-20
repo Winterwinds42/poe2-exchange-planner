@@ -1,6 +1,7 @@
 # Downloaded or built: the hourly workflow makes these
 tools/cache/
 tools/refresh.log
+tools/nudge.log
 prices.js
 history.js
 stamp.js
