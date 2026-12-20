@@ -878,7 +878,7 @@
   function ownRatio(have, want) { return state.overrides.filter(function (o) { return o.have === have && o.want === want; })[0] || null; }
 
   /** "1 Chaos Orb for 2.87 Armourer's Scrap", or "1 Armourer's Scrap for 1.98 Exalted Orb": whichever side is 1. */
-  function ratioText(have, want, perUnit) {
+  function ratioHtml(have, want, perUnit) {
     return perUnit >= 1 ? '1 ' + esc(name(have)) + ' for <b class="num">' + fmtNum(perUnit) + '</b> ' + esc(name(want))
                         : '1 ' + esc(name(want)) + ' for <b class="num">' + fmtNum(1 / perUnit) + '</b> ' + esc(name(have));
   }
@@ -907,7 +907,7 @@
           ' value="' + (shown ? esc(plainNum(shown)) : '') + '" placeholder="' + esc(ph) + '"> ' + esc(name(flip ? o.to : pt.id)) + '</label>';
         // One trade: the market's ratio (or yours). Through another currency: what the whole batch works out at.
         var q = o.c && o.c.steps.length === 1 ? mk.m.quote(pt.id, o.to) : null;
-        var how = o.c ? ratioText(pt.id, o.to, q ? q.rate : o.perUnit) + (o.c.steps.length > 1 ? ' <span class="muted">(through ' +
+        var how = o.c ? ratioHtml(pt.id, o.to, q ? q.rate : o.perUnit) + (o.c.steps.length > 1 ? ' <span class="muted">(through ' +
             o.c.steps.slice(0, -1).map(function (st) { return esc(name(st.to)); }).join(', ') + ')</span>' : '') +
             (own ? ' <span class="muted">· your ratio</span>' : '') +
             // Whole units can shift it: 1 Artificer's Orb still gets only 1 Exalted at 1.21.
