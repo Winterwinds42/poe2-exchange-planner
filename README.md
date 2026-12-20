@@ -236,6 +236,8 @@ handling your login, so this tool doesn't.
 | File | What it is |
 |---|---|
 | `poe2-exchange-planner.html` | The page. Built by `build.py`; don't edit it by hand. |
+| `GLOSSARY.md` | The project's words: one name per idea (route, step, value, rate, ratio...), the words to avoid, and the naming rules for code. Read it before adding code. |
+| `CLAUDE.md` | Short instructions Claude reads when it works in this folder: follow the glossary and keep it up to date. |
 | `Refresh prices.cmd` | Downloads prices. Same as the page's Refresh prices button. |
 | `Set up page buttons.cmd`, `Remove page buttons.cmd` | Make the page's two buttons work, or undo that (`tools/page_buttons.py`). |
 | `Turn on auto refresh.cmd`, `Turn off auto refresh.cmd` | Hourly automatic price download, on or off (`tools/auto_refresh.py`). |
