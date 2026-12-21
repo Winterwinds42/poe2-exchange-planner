@@ -110,6 +110,41 @@ buy, and whether you'd keep or sell what you get. It shows:
 
 It doesn't count your time spent salvaging and selling.
 
+## Gear check: which items in your stash are worth a price check?
+
+A separate page that runs on your PC only. Double-click **`Gear check.cmd`**: it opens the page and keeps a
+small window open. In the game, hover an item and press **Ctrl+Alt+C**. Within a second the item shows up on
+the page, marked one of three ways:
+
+- **Price check it**: a popular build would want it and its rolls are good. Price check it with the overlay
+  and tick the lines listed under it.
+- **Maybe**: a build could use it, but the rolls are middling, or it only helps while levelling.
+- **Junk**: none of the builds wants it. The page shows what the Salvage Bench or a vendor gives for it.
+
+Uniques and unidentified items aren't judged. **Copy name** puts the item's name on the clipboard, to paste
+into the stash search and find the item again. Plain Ctrl+C works too: its text has no tiers, so the page
+works them out from the rolls.
+
+**How it decides.** Each kind of gear is held up to the Build needs of 19 popular builds (Maxroll's S and A
+tier league starters, December 2026): what each guide says a rare in that slot must have, what it wants,
+minimum rolls, and the bases or defences it needs. Every rolled line a build wants adds points by its tier:
+1 for the top tiers, 0.6 for the middle, 0.3 for the low ones. Tiers come from the game files ("tier 2 of 8").
+Meeting a build's must-haves adds 0.5. At 2.6 points for one build the item is worth a price check; at 1.6
+it's a maybe. Only the endgame and early-maps gear counts for selling. Since 1.0, weapons roll "% increased
+Critical Hit Chance"; the guides still show the old "+% to Critical Hit Chance", so the check treats them as
+the same.
+
+**What it never does.** It sends nothing to the game and never searches the trade site: you copy each item
+(one key press) and do the price checks yourself. It reads the clipboard, but keeps only text that starts
+with "Item Class:". The page is served at `http://127.0.0.1:8742/`, which only this PC can open.
+
+**Keeping it current.** The Build needs (`tools/cache/gear-needs.json`) are made from build research kept
+in `tools/cache/build-research-<date>/`. That folder holds guide text, so it stays on this PC and is never
+uploaded. Redo the research when the tier list changes or after a big patch (ask Claude: it downloads the
+current guides, has agents read them, and checks their work), then run
+`python -I tools/make_gear_needs.py tools/cache/build-research-<date>`. After a game patch, also rebuild the
+tier lists (see "After a game patch" below).
+
 ## Sharing it with friends
 
 **The live site: https://winterwinds42.github.io/poe2-exchange-planner/** (prices refresh every hour on GitHub).
@@ -252,10 +287,15 @@ handling your login, so this tool doesn't.
 | `src/market.js` | Turns trade history into per-currency values and per-pair rates. |
 | `src/tabreader.js` | Finds the tab in a screenshot and reads the stack counts. |
 | `src/app.js`, `src/app.css` | The page's behaviour and look. |
+| `Gear check.cmd` | Starts the Gear check (`tools/gear_check.py`): collects the items you copy in the game and serves its page at `http://127.0.0.1:8742/`. |
+| `src/gearcheck.js` | Reads copied items and judges them against the Build needs and the tier lists. |
+| `src/gearcheck.html`, `src/gearpage.js`, `src/gearcheck.css` | The Gear check page. |
+| `data/gear-tiers.json` | Every modifier that can roll on each kind of gear, with its tiers and rolls, from the game files (`tools/game-data/make_gear_tiers.py`). |
+| `tools/make_gear_needs.py` | Turns the build research (in `tools/cache/`, never uploaded) into Build needs. |
 | `data/digit-shapes.json` | Digit shapes for reading counts, from a 3840x2160 screenshot. |
 | `data/currencies.json`, `data/icons/` | The 464 exchange items in these tabs, their fees, icons and the 11 tab layouts, from the game files. |
 | `tools/game-data/` | Scripts that read those tables from the game install (read-only). |
-| `tests/` | `node --test tests/*.test.mjs` (55 tests; `fixtures/` holds crops of real currency, Abyss, Essence, Omens and Runes tabs; the 9 tests that read them are skipped when they're missing) |
+| `tests/` | `node --test tests/*.test.mjs` (67 tests; `fixtures/` holds crops of real currency, Abyss, Essence, Omens and Runes tabs; the 9 tests that read them are skipped when they're missing) |
 
 ## After a game patch
 
@@ -267,6 +307,16 @@ Re-read the game tables from a scratch folder (never inside the game install), t
 
 New items need their icons: copy the art listed in `icon-paths.json` with `tools/game-data/get-files.mjs`
 (into scratch), then save each as a 64x64 WebP in `data/icons/` under the name `currencies.json` gives it.
+
+For the Gear check's tier lists:
+
+    node tools/game-data/dump.mjs <scratch> Mods Stats Tags BaseItemTypes ItemClasses ArmourTypes
+    node <guide>/tools/game-data/vendor-regex/statdesc.mjs <reader dist folder> <game folder> <scratch>/stat_descriptions.txt
+    python -I tools/game-data/make_gear_tiers.py <scratch> data/gear-tiers.json --patch <version>
+
+`<guide>` is the POE2 Leveling Ledger project; `make_gear_tiers.py` copies the item type files it needs
+into `<scratch>/it` by itself. Then run `node --test tests/gearcheck.test.mjs`: it checks that the tiers
+still match two items copied in 1.0.0c.
 
 `dump.mjs` uses the reader library installed in the POE2 Leveling Ledger's `tools/game-data` folder, and
 needs a `schema/schema.min.json` in the scratch folder.

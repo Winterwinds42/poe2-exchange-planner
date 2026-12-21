@@ -1,0 +1,37 @@
+/* Gear check page: on top of app.css */
+.gc-league{display:flex; gap:.4rem; align-items:center}
+.gc-tools{display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; justify-content:space-between; margin:.25rem 0 .5rem}
+.gc-actions{display:flex; gap:.5rem}
+.gc-paste{margin:0 0 1rem}
+.gc-paste summary{cursor:pointer; color:var(--accent); font-size:.9rem}
+.gc-paste textarea{display:block; width:100%; max-width:48rem; margin:.4rem 0; font-family:var(--font-mono); font-size:.85rem;
+  color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-s); padding:.4rem .5rem}
+.gc-list{list-style:none; margin:0 0 1.5rem; padding:0; display:grid; gap:.6rem}
+.gc-item{background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--muted); border-radius:var(--radius); padding:.75rem 1rem}
+.gc-item.v-check{border-left-color:var(--ok)}
+.gc-item.v-maybe{border-left-color:var(--gold)}
+.gc-item.v-junk{border-left-color:var(--line)}
+.gc-item.v-unique{border-left-color:var(--epic)}
+.gc-head{display:flex; flex-wrap:wrap; gap:.5rem; align-items:baseline}
+.gc-name{font-weight:700}
+.gc-badge{font-size:.78rem; font-weight:700; padding:.1rem .55rem; border-radius:999px; background:var(--surface-2); color:var(--fg-2); white-space:nowrap}
+.v-check .gc-badge{background:color-mix(in srgb, var(--ok) 22%, var(--surface)); color:var(--fg)}
+.v-maybe .gc-badge{background:color-mix(in srgb, var(--gold) 22%, var(--surface)); color:var(--fg)}
+.v-unique .gc-badge{background:color-mix(in srgb, var(--epic) 22%, var(--surface)); color:var(--fg)}
+.gc-head .gc-end{margin-left:auto; display:flex; gap:.8rem; font-size:.85rem}
+.gc-why{margin:.35rem 0 0; color:var(--fg-2)}
+.gc-search{display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; margin:.45rem 0 0}
+.gc-line{display:inline-flex; gap:.35rem; align-items:baseline; padding:.15rem .55rem; border-radius:var(--radius-s); border:1px solid var(--line); background:var(--bg); font-size:.88rem}
+.gc-line .gc-tier{font-size:.75rem; color:var(--muted)}
+.gc-line.q1{border-color:color-mix(in srgb, var(--ok) 60%, var(--line))}
+.gc-fits{margin:.45rem 0 0; padding-left:1.1rem; font-size:.88rem; color:var(--fg-2)}
+.gc-more{margin-top:.4rem; font-size:.88rem}
+.gc-more summary{cursor:pointer; color:var(--accent)}
+.gc-more table{border-collapse:collapse; margin-top:.4rem; width:100%; max-width:60rem}
+.gc-more th, .gc-more td{text-align:left; padding:.2rem .5rem; border-bottom:1px solid var(--line); vertical-align:top}
+.gc-more th{font-weight:600; color:var(--muted); font-size:.8rem}
+.gc-salvage{margin:.35rem 0 0; font-size:.88rem; color:var(--fg-2)}
+.gc-empty{color:var(--muted); padding:1.5rem; text-align:center; border:1px dashed var(--line); border-radius:var(--radius)}
+.how ul{margin:.2rem 0 .8rem; padding-left:1.2rem}
+.how li{margin:.25rem 0}
+.ol-h{font-size:.95rem; margin:.8rem 0 .3rem}

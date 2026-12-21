@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gear check · POE2 Exchange Planner</title>
+<link rel="stylesheet" href="/src/app.css">
+<link rel="stylesheet" href="/src/gearcheck.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <span class="brand">POE2 Exchange Planner · <b>Gear check</b></span>
+    <div class="bar-status">
+      <span id="gcWatch" class="chip none">Starting</span>
+      <label class="gc-league">League <select id="gcLeague" aria-label="League for salvage values"></select></label>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="intro">In the game, hover an item in your stash and press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>. It shows up here
+    within a second, marked <b>Price check it</b>, <b>Maybe</b> or <b>Junk</b>. Price check the first kind with the overlay
+    (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) and tick the lines listed under it; salvage or sell the junk.</p>
+  <div id="gcNote" class="banner" hidden></div>
+  <div class="gc-tools">
+    <div id="gcFilter" class="tab-pick" role="group" aria-label="Which items to show"></div>
+    <div class="gc-actions">
+      <button id="gcClear" type="button">Clear the list</button>
+    </div>
+  </div>
+  <details class="gc-paste">
+    <summary>Paste items by hand</summary>
+    <p class="hint">For items copied while this window wasn't open. Paste one or more items (each starts with "Item Class:").</p>
+    <textarea id="gcPasteText" rows="6" aria-label="Copied item text"></textarea>
+    <button id="gcPasteAdd" type="button" class="primary">Add</button> <span id="gcPasteMsg" class="hint"></span>
+  </details>
+  <ol id="gcList" class="gc-list" aria-live="polite"></ol>
+  <section class="how card">
+    <h2>How it decides</h2>
+    <ul>
+      <li>Each kind of gear is held up to the <b>Build needs</b> of popular builds: the stats each guide says a rare in that slot
+        must have, the stats it wants, minimum rolls, and the bases or defences it needs. <span id="gcSource"></span></li>
+      <li>Every rolled line a build wants adds points by its tier: 1 for the top tiers, 0.6 for the middle and 0.3 for the
+        low ones (tiers from the game files: "tier 2 of 8" is the second best of 8). Meeting a build's must-haves adds 0.5.
+        Implicits and runes count for must-haves but add no points: every item of that base has them.</li>
+      <li><b>Price check it</b>: one build's points reach <span id="gcCheckPts"></span>. <b>Maybe</b>: they reach
+        <span id="gcMaybePts"></span>, or the item only helps while levelling. <b>Junk</b>: neither. Only endgame and early maps
+        count for selling.</li>
+      <li>It never touches the game or the trade site. Only text that starts with "Item Class:" is kept from the clipboard.</li>
+    </ul>
+    <h3 class="ol-h">The builds</h3>
+    <p id="gcBuilds" class="hint"></p>
+  </section>
+</main>
+<script src="/prices.js"></script>
+<script src="/src/market.js"></script>
+<script src="/src/gearcheck.js"></script>
+<script src="/src/gearpage.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # POE2 Exchange Planner
 
-Finds the cheapest ways through the Path of Exile 2 Currency Exchange to pay for an item, forecasts where currency values are heading, and works out whether items are worth buying to salvage. One word per idea: use the bold term in code, comments and page text, and none of the words under _Avoid_.
+Finds the cheapest ways through the Path of Exile 2 Currency Exchange to pay for an item, forecasts where currency values are heading, works out whether items are worth buying to salvage, and (on your PC only) marks which items from your stash are worth a price check. One word per idea: use the bold term in code, comments and page text, and none of the words under _Avoid_.
 
 ## Language
 
@@ -212,6 +212,60 @@ _Avoid_: remainder, change
 The most worth paying for one item, after the **Fees**, the **Gold** the item costs, and selling or keeping its **Salvage parts**.
 _Avoid_: max price, worth per item
 
+### Gear check
+
+**Gear check**:
+The page that marks items you copy in the game as worth a price check or not. It runs on your PC only (`Gear check.cmd`), never on the website.
+_Avoid_: item check (that's the salvage section's "Check one item"), appraisal, scanner
+
+**Copied item**:
+An item's text as the game copies it when you hover the item and press Ctrl+Alt+C. Plain Ctrl+C copies less: no tiers, no prefix or suffix.
+_Avoid_: item text, clipboard item, paste
+
+**Copied list**:
+The **Copied items** collected while the **Gear check** runs, newest first on the page.
+_Avoid_: queue, history, inventory
+
+**Modifier**:
+One implicit, prefix, suffix, rune or enchant on an item, with one or more lines. Prefixes and suffixes are rolled; implicits come with the base, and runes can be swapped.
+_Avoid_: mod (in page text), affix (only prefixes and suffixes are affixes), property (properties are the item's own numbers, such as Armour)
+
+**Stat**:
+A modifier line with its numbers replaced by #, such as "+#% to Cold Resistance". **Build needs** ask for stats; items have lines.
+_Avoid_: mod, attribute (Strength, Dexterity and Intelligence are attributes)
+
+**Tier**:
+A **Modifier**'s rank among those that can roll on that kind of item, 1 the best: "tier 2 of 8". From the game files (`data/gear-tiers.json`).
+_Avoid_: grade, level (a tier needs an item level; it isn't one)
+
+**Roll quality**:
+How much a line's **Tier** counts: 1 for the top tiers (about the best 30%), 0.6 for the middle, 0.3 for the rest.
+_Avoid_: roll score, rating
+
+**Build need**:
+What one build's guide asks of a rare in one item class at one **Stage**: **Must-haves**, wanted **Stats**, minimum rolls, bases or defences, stats to avoid, or a unique instead.
+_Avoid_: rule, requirement, filter
+
+**Must-have**:
+A **Stat**, or one of a group, without which a build can't use the item. Missing one rules that build out.
+_Avoid_: requirement, mandatory
+
+**Stage**:
+One of a guide's gear sets, named the guide's way ("Level 1-41", "Early Mapping", "Endgame").
+_Avoid_: tier, setup, phase
+
+**Phase**:
+**Stages** grouped by when they're used: levelling (`campaign` in data), early maps, endgame. Only early maps and endgame count for selling.
+_Avoid_: stage, act
+
+**Fit points**:
+How well one item meets one **Build need**: each rolled line the build wants adds its **Roll quality**, each line counted once; meeting the **Must-haves** adds 0.5.
+_Avoid_: score, value (a **Value** is what a currency is worth)
+
+**Verdict**:
+The **Gear check**'s answer for one item: Price check it (one build's **Fit points** reach 2.6), Maybe (1.6, or levelling only), Junk, or not judged (uniques, unidentified items, things that aren't gear).
+_Avoid_: rating, grade, result
+
 ## Relationships
 
 - A **Route** holds one or more **Chains**; a **Chain** is made of **Steps**; a **Step** uses one **Pair** or is one **Vendor buy**.
@@ -221,6 +275,9 @@ _Avoid_: max price, worth per item
 - **Holdings** come from **Tab reads** and typing; **Routes** spend **Holdings**, never a **Locked currency**.
 - A **Forecast** belongs to one **Currency**; a **Tip** compares **Forecasts** with your **Holdings**.
 - An item's **Break-even price** depends on its **Salvage parts**, their **Sell currencies** and **Gold worth**.
+- A **Copied item** has **Modifiers**; each **Modifier** line is a **Stat** with a **Tier**.
+- A **Build need** belongs to one build, one item class and one **Stage**; **Stages** group into **Phases**.
+- An item's **Fit points** against a **Build need** come from its lines' **Roll quality**; the best fit in a selling **Phase** gives the **Verdict**. A Junk **Verdict** shows the item's **Salvage parts**.
 
 ## Flagged ambiguities
 
@@ -229,6 +286,8 @@ _Avoid_: max price, worth per item
 - "plan" (code) and "route" (page) named the same thing. Resolved: **Route**.
 - "cost" meant the **Trading cost**, the **Fee**, and the planner's internal score that weighs gold against value. Resolved: **Trading cost** and **Fee** only; the internal weighing is a "score", not a cost.
 - "ratio" and "rate" were mixed, and two functions named after "ratio" once replaced each other, garbling a **Step**'s text. Resolved: the planner's own numbers are **Rates**; what a player reads or types is a **Ratio**.
+- "tier" means a **Modifier**'s rank and, in `data/currencies.json`, a currency's grade ("greater", "perfect"). Resolved: **Tier** is the modifier one; for currencies say greater or perfect.
+- "stage" and "phase" were mixed in the build research. Resolved: a **Stage** is the guide's own gear set; a **Phase** groups stages.
 
 ## Naming in code
 
