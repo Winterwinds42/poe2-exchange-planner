@@ -155,7 +155,9 @@ Two ways, both free:
   hour at 27 minutes past: it downloads the new hours of GGG's public exchange history, rebuilds the page and
   publishes it on GitHub Pages. Friends just open the address, on a PC or a phone; nothing runs on anyone's PC.
   On the website the two PC-only buttons are hidden, and the page checks a tiny `stamp.js` every 5 minutes and
-  only downloads new prices when they changed. Everything a friend enters stays in their own browser. The page
+  only downloads new prices when they changed. It asks for that hour's copy by name (`prices.js?v=<stamp>`),
+  so other tabs and reloads in the same hour reuse the browser's cached file. Everything a friend enters stays
+  in their own browser. The page
   asks search engines not to list it (`noindex`, `robots.txt`), but anyone with the address can open it.
   Free GitHub accounts need the repository to be public. `.gitignore` keeps out the downloaded hours, the built
   files and the screenshot crops in `tests/fixtures`. GitHub turns off hourly jobs in a repository with no new

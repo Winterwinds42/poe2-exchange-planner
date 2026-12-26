@@ -1485,23 +1485,29 @@
     el.hidden = !html;
   }
 
-  function loadScript(file) {
+  /** Load a script next to the page. With a version (the price stamp) the browser and GitHub's cache can
+   *  reuse the file for every tab and reload of that hour; without one, always ask for a fresh copy. */
+  function loadScript(file, version) {
     return new Promise(function (resolve) {
       var el = document.createElement('script');
-      el.src = file + '?t=' + Date.now();
+      el.src = file + (version ? '?v=' + encodeURIComponent(version) : '?t=' + Date.now());
       el.onload = function () { el.remove(); resolve(true); };
       el.onerror = function () { el.remove(); resolve(false); };
       document.head.appendChild(el);
     });
   }
 
-  /** history.js is written right after prices.js, with the same time stamp. Wait a little for it. */
-  function loadHistory(stamp, tries) {
-    return loadScript('history.js').then(function (ok) {
+  /** history.js is written right after prices.js, with the same time stamp. Wait a little for it.
+   *  Hosted, the first try asks for this stamp's copy; each retry gets its own address so a stale cached
+   *  copy can't come back. */
+  function loadHistory(stamp, tries, attempt) {
+    attempt = attempt || 0;
+    var version = HOSTED ? stamp + (attempt ? '.' + attempt : '') : '';
+    return loadScript('history.js', version).then(function (ok) {
       var h = window.POE2_HISTORY;
       if (ok && h && h.fetchedAt === stamp) return h;
       if (tries <= 0) return null;
-      return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return loadHistory(stamp, tries - 1); });
+      return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return loadHistory(stamp, tries - 1, attempt + 1); });
     });
   }
 
@@ -1512,7 +1518,13 @@
     watch.busy = true;
     var before = prices && prices.fetchedAt;
     (HOSTED ? loadScript('stamp.js').then(function (ok) {
-      return ok && window.POE2_STAMP && window.POE2_STAMP !== before ? loadScript('prices.js') : false;
+      var stamp = window.POE2_STAMP;
+      if (!ok || !stamp || stamp === before) return false;
+      // Ask for this stamp's copy (cacheable). If a cache hands back an older file, fetch a fresh one.
+      return loadScript('prices.js', stamp).then(function (got) {
+        var p = window.POE2_PRICES;
+        return got && p && p.fetchedAt === stamp ? true : loadScript('prices.js');
+      });
     }) : loadScript('prices.js')).then(function (ok) {
       var p = window.POE2_PRICES;
       if (!ok || !p || !p.leagues || !p.fetchedAt || p.fetchedAt === before) return;
