@@ -1042,7 +1042,7 @@
     {
      "id": "Metadata/Items/Currency/CurrencyCorruptedEssenceHysteria",
      "x": 394,
-     "y": 660,
+     "y": 570,
      "w": 70,
      "h": 70,
      "style": 3,
@@ -1051,7 +1051,7 @@
     {
      "id": "Metadata/Items/Currency/CurrencyCorruptedEssenceDelirium",
      "x": 394,
-     "y": 750,
+     "y": 660,
      "w": 70,
      "h": 70,
      "style": 3,
@@ -1060,7 +1060,7 @@
     {
      "id": "Metadata/Items/Currency/CurrencyCorruptedEssenceHorror",
      "x": 474,
-     "y": 660,
+     "y": 570,
      "w": 70,
      "h": 70,
      "style": 3,
@@ -1069,7 +1069,7 @@
     {
      "id": "Metadata/Items/Currency/CurrencyCorruptedEssenceInsanity",
      "x": 474,
-     "y": 750,
+     "y": 660,
      "w": 70,
      "h": 70,
      "style": 3,
@@ -1330,7 +1330,7 @@
     {
      "id": "Metadata/Items/Currency/CurrencyCorruptedEssenceAbyss",
      "x": 394,
-     "y": 840,
+     "y": 750,
      "w": 70,
      "h": 70,
      "style": 3,
@@ -1554,6 +1554,24 @@
     },
     {
      "id": "Metadata/Items/Currency/CurrencyCorruptedEssenceBreach",
+     "x": 474,
+     "y": 750,
+     "w": 70,
+     "h": 70,
+     "style": 3,
+     "hide": false
+    },
+    {
+     "id": "Metadata/Items/Currency/CurrencyConquerorsSanguarEssence",
+     "x": 394,
+     "y": 840,
+     "w": 70,
+     "h": 70,
+     "style": 3,
+     "hide": false
+    },
+    {
+     "id": "Metadata/Items/Currency/CurrencyConquerorsBloodboundEssence",
      "x": 474,
      "y": 840,
      "w": 70,
@@ -3824,6 +3842,15 @@
      "h": 78,
      "style": 3,
      "hide": false
+    },
+    {
+     "id": "Metadata/Items/SoulCores/SoulCoreVision",
+     "x": 779,
+     "y": 226,
+     "w": 78,
+     "h": 78,
+     "style": 0,
+     "hide": false
     }
    ]
   },
@@ -3882,7 +3909,7 @@
     },
     {
      "id": "Metadata/Items/SoulCores/TalismanStag",
-     "x": 179,
+     "x": 129,
      "y": 266,
      "w": 78,
      "h": 78,
@@ -3918,7 +3945,7 @@
     },
     {
      "id": "Metadata/Items/SoulCores/TalismanRabbit",
-     "x": 279,
+     "x": 229,
      "y": 266,
      "w": 78,
      "h": 78,
@@ -3927,7 +3954,7 @@
     },
     {
      "id": "Metadata/Items/SoulCores/TalismanFox",
-     "x": 379,
+     "x": 329,
      "y": 266,
      "w": 78,
      "h": 78,
@@ -4089,7 +4116,7 @@
     },
     {
      "id": "Metadata/Items/SoulCores/IdolPanther",
-     "x": 479,
+     "x": 429,
      "y": 266,
      "w": 78,
      "h": 78,
@@ -4098,7 +4125,7 @@
     },
     {
      "id": "Metadata/Items/SoulCores/IdolStoat",
-     "x": 579,
+     "x": 529,
      "y": 266,
      "w": 78,
      "h": 78,
@@ -4107,7 +4134,16 @@
     },
     {
      "id": "Metadata/Items/SoulCores/IdolHawk",
-     "x": 679,
+     "x": 629,
+     "y": 266,
+     "w": 78,
+     "h": 78,
+     "style": 2,
+     "hide": false
+    },
+    {
+     "id": "Metadata/Items/SoulCores/IdolBat",
+     "x": 729,
      "y": 266,
      "w": 78,
      "h": 78,
@@ -5787,6 +5823,28 @@
    "league": true
   },
   {
+   "id": "Metadata/Items/Currency/CurrencyConquerorsSanguarEssence",
+   "name": "Essence of the Sanguar",
+   "group": "EssencesCorrupted",
+   "fee": 1000,
+   "tier": "",
+   "tab": null,
+   "home": "essence",
+   "icon": "SanguarEssence.webp",
+   "league": true
+  },
+  {
+   "id": "Metadata/Items/Currency/CurrencyConquerorsBloodboundEssence",
+   "name": "Bloodbound Essence",
+   "group": "EssencesCorrupted",
+   "fee": 1000,
+   "tier": "",
+   "tab": null,
+   "home": "essence",
+   "icon": "BloodboundEssence.webp",
+   "league": true
+  },
+  {
    "id": "Metadata/Items/Currency/CurrencyAfflictionShard",
    "name": "Simulacrum Splinter",
    "group": "Delirium",
@@ -6807,7 +6865,7 @@
    "tab": null,
    "home": "runes",
    "icon": "AccuracyRuneTier1.webp",
-   "league": true
+   "league": false
   },
   {
    "id": "Metadata/Items/SoulCores/RuneAccuracy",
@@ -6818,7 +6876,7 @@
    "tab": null,
    "home": "runes",
    "icon": "AccuracyRune.webp",
-   "league": true
+   "league": false
   },
   {
    "id": "Metadata/Items/SoulCores/RuneAccuracyGreater",
@@ -6829,7 +6887,7 @@
    "tab": null,
    "home": "runes",
    "icon": "AccuracyRuneTier2.webp",
-   "league": true
+   "league": false
   },
   {
    "id": "Metadata/Items/SoulCores/RuneLifeRecoveryLesser",
@@ -7965,6 +8023,17 @@
    "league": true
   },
   {
+   "id": "Metadata/Items/SoulCores/SoulCoreVision",
+   "name": "Soul Core of Vizoma",
+   "group": "SoulCore",
+   "fee": 1000,
+   "tier": "",
+   "tab": null,
+   "home": "soul-cores",
+   "icon": "GreaterSoulCoreVision.webp",
+   "league": true
+  },
+  {
    "id": "Metadata/Items/SoulCores/SoulCoreSpecial4",
    "name": "Atmohua's Soul Core of Retreat",
    "group": "SoulCore",
@@ -8699,6 +8768,17 @@
    "tab": null,
    "home": "idols",
    "icon": "AzmeriSocketableStoat.webp",
+   "league": true
+  },
+  {
+   "id": "Metadata/Items/SoulCores/IdolBat",
+   "name": "Bat Idol",
+   "group": "Idol",
+   "fee": 1000,
+   "tier": "",
+   "tab": null,
+   "home": "idols",
+   "icon": "IdolofBat.webp",
    "league": true
   },
   {
