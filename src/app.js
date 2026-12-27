@@ -377,12 +377,15 @@
       else if (info && info.stockGet && s.get > info.stockGet) flags += '<span class="flag">You’re asking for more than the most stock seen (' +
         fmtInt(info.stockGet) + '). The order may fill in parts.</span>';
     }
-    return '<li><span class="want"><span class="tag">I want</span> <span class="qty">' + fmtInt(s.get) + '</span> ' + icon(s.to) + esc(name(s.to)) +
-      ' <span class="tag">I have</span> ' + icon(s.from) + esc(name(s.from)) + '</span>' +
-      '<span class="sub">Pay about <b class="num">' + fmtInt(s.give) + '</b> ' + esc(name(s.from)) +
-      (own ? ' (your own ratio)' : mk.patient && info ? ' · fair ratio; recent trades: ' + esc(ratioText(info, s.from, s.to)) :
-       info ? ' · recent trades: ' + esc(ratioText(info, s.from, s.to)) : '') +
-      ' · fee <b class="num">' + fmtInt(s.gold) + '</b> gold</span>' + flags + '</li>';
+    // The two amounts to type into the game's exchange, each with its icon and name kept together.
+    var why = own ? 'Your own ratio' : info ? (mk.patient ? 'Fair ratio; recent trades: ' : 'Recent trades: ') + esc(ratioText(info, s.from, s.to)) : '';
+    return '<li><span class="want">' + sideHtml('I want', s.get, s.to) + sideHtml('I have', s.give, s.from) + '</span>' +
+      '<span class="sub">' + (why ? why + ' · fee ' : 'Fee ') + '<b class="num">' + fmtInt(s.gold) + '</b> gold</span>' + flags + '</li>';
+  }
+
+  function sideHtml(tag, qty, id) {
+    return '<span class="side"><span class="tag">' + tag + '</span> <span class="qty">' + fmtInt(qty) + '</span> ' + icon(id) +
+      '<span class="nm">' + esc(name(id)) + '</span></span>';
   }
 
   function payHtml(r, plan) {

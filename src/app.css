@@ -151,6 +151,9 @@ kbd{font-family:var(--font-mono); font-size:.8em; padding:.05rem .35rem; border:
 .steps li.pay::before{content:"✓"; background:var(--accent); color:var(--accent-ink)}
 .want{display:flex; flex-wrap:wrap; gap:.25rem .5rem; align-items:center}
 .want img{width:1.4rem; height:1.4rem; vertical-align:middle}
+.want .side{display:inline-flex; gap:.5rem; align-items:center; max-width:100%; margin-right:.6rem}
+.want .side > *{flex-shrink:0}
+.want .side > .nm{flex-shrink:1; min-width:0}
 .tag{font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
 .qty{font-family:var(--font-mono); font-weight:600}
 .sub{display:block; font-size:.84rem; color:var(--muted); margin-top:.2rem}
