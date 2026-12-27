@@ -4,7 +4,7 @@ name: Update prices and publish
 
 on:
   schedule:
-    - cron: '27 * * * *'      # GGG publishes each hour a little after it ends; the fetcher waits 25 minutes
+    - cron: '30 * * * *'      # GGG publishes each hour a little after it ends; the fetcher waits 25 minutes
   push:
     branches: [main]
   workflow_dispatch:           # "Run workflow" button on the Actions tab
@@ -19,7 +19,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # GitHub often starts its scheduled run late. By then the PC's nudge (tools/nudge_site.py, also at 30
+  # past) has usually published this hour already, so a scheduled run that finds the site up to date stops
+  # here. Pushes and the "Run workflow" button always build.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      fresh: ${{ steps.stamp.outputs.fresh }}
+    steps:
+      - id: stamp
+        name: Does the site already have this hour's prices?
+        run: |
+          fresh=false
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            stamp=$(curl -fsS --max-time 20 "https://winterwinds42.github.io/poe2-exchange-planner/stamp.js?t=$(date +%s)" \
+                    | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]+[^"]*' | head -n 1) || stamp=""
+            now=$(date -u +%s)
+            due=$(( now / 3600 * 3600 + 25 * 60 ))       # the newest hour is out from 25 past
+            if [ "$now" -lt "$due" ]; then due=$(( due - 3600 )); fi
+            if [ -n "$stamp" ] && [ "$(date -u -d "$stamp" +%s)" -ge "$due" ]; then fresh=true; fi
+            echo "Site refreshed at ${stamp:-unknown}; the newest hour was out at $(date -u -d "@$due" +%H:%M) UTC."
+          fi
+          echo "fresh=$fresh" >> "$GITHUB_OUTPUT"
+          echo "Already up to date: $fresh"
+
   build:
+    needs: check
+    if: needs.check.outputs.fresh != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

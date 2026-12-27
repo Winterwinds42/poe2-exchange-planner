@@ -3,14 +3,14 @@
 
 GGG's exchange history gets one new file per hour, published a little after the hour ends. Asking
 more often gets nothing new, and asking for an hour too early gets a "not found" answer that GGG's
-network then keeps for a year. So the refresh runs once an hour, at 27 minutes past (the download
+network then keeps for a year. So the refresh runs once an hour, at 30 minutes past (the download
 script itself never asks for an hour until 25 minutes after it ends).
 
 It's a Windows scheduled task for your user, "POE2 Exchange Planner\\Refresh prices". It runs
 pythonw (Python without a window), so nothing pops up while you play, and it only runs while you're
 signed in to Windows. Each run adds one line to tools\\refresh.log.
 
-It also turns on a second task, "POE2 Exchange Planner\\Nudge website", at 32 minutes past each hour. It
+It also turns on a second task, "POE2 Exchange Planner\\Nudge website", also at 30 minutes past. It
 asks GitHub to refresh the shared website, because GitHub's own hourly schedule often skips hours
 (see tools\\nudge_site.py). Each run adds one line to tools\\nudge.log.
 
@@ -46,13 +46,13 @@ def on():
     command = f'"{pythonw()}" -I "{SCRIPT}" --log tools/refresh.log'
     if len(command) > 261:
         sys.exit('The path to this folder is too long for a scheduled task. Move it somewhere shorter.')
-    subprocess.run(['schtasks', '/Create', '/TN', TASK, '/SC', 'HOURLY', '/ST', '00:27', '/TR', command, '/F'],
+    subprocess.run(['schtasks', '/Create', '/TN', TASK, '/SC', 'HOURLY', '/ST', '00:30', '/TR', command, '/F'],
                    check=True, stdout=subprocess.DEVNULL)
     nudge = f'"{pythonw()}" -I "{NUDGE}" --log tools/nudge.log'
     if len(nudge) <= 261:
-        subprocess.run(['schtasks', '/Create', '/TN', NUDGE_TASK, '/SC', 'HOURLY', '/ST', '00:32', '/TR', nudge, '/F'],
+        subprocess.run(['schtasks', '/Create', '/TN', NUDGE_TASK, '/SC', 'HOURLY', '/ST', '00:30', '/TR', nudge, '/F'],
                        check=True, stdout=subprocess.DEVNULL)
-    print('Auto refresh is on: prices download by themselves at 27 minutes past every hour, with no window.')
+    print('Auto refresh is on: prices download by themselves at 30 minutes past every hour, with no window.')
     print('An open planner page picks them up within a minute. Each run adds a line to tools\\refresh.log.')
     status()
 

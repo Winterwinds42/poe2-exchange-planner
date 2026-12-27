@@ -1477,7 +1477,7 @@
    * for a new prices.js instead: every minute anyway, every 3 seconds for 10 minutes after a click.
    * Reloading a <script> is the only way a page opened from disk can re-read a file next to it.
    */
-  var watch = { timer: 0, until: 0, busy: false };
+  var watch = { timer: 0, until: 0, busy: false, last: 0 };
   var SETUP_HELP = 'If no black window opened, set up the page buttons once: click <b>Open folder</b> (or open the tool’s folder yourself), ' +
     'double-click <code>Set up page buttons.cmd</code>, then try again. Or double-click <code>Refresh prices.cmd</code> there.';
 
@@ -1514,11 +1514,17 @@
     });
   }
 
-  // Hosted: check the small stamp.js every 5 minutes and download prices.js only when it changed.
-  var WATCH_MS = HOSTED ? 5 * 60000 : 60000;
+  // Hosted: check the small stamp.js and download prices.js only when it changed. New prices arrive at about
+  // 30 past each hour (UTC hours, so the minute is the same in almost every time zone), so check every
+  // minute from 30 to 45 past and every 5 minutes otherwise. Opened from disk: every minute.
+  function watchMs() {
+    var m = new Date().getUTCMinutes();
+    return !HOSTED || (m >= 30 && m < 45) ? 60000 : 5 * 60000;
+  }
   function checkPrices() {
     if (watch.busy) return;
     watch.busy = true;
+    watch.last = Date.now();
     var before = prices && prices.fetchedAt;
     (HOSTED ? loadScript('stamp.js').then(function (ok) {
       var stamp = window.POE2_STAMP;
@@ -1550,7 +1556,7 @@
     }, function () {}).then(function () {
       watch.busy = false;
       clearTimeout(watch.timer);
-      watch.timer = setTimeout(checkPrices, watch.until ? 3000 : WATCH_MS);
+      watch.timer = setTimeout(checkPrices, watch.until ? 3000 : watchMs());
     });
   }
 
@@ -1756,5 +1762,11 @@
 
   wire();
   renderAll();
-  watch.timer = setTimeout(checkPrices, WATCH_MS);
+  watch.timer = setTimeout(checkPrices, watchMs());
+  // A tab in the background may have its timers slowed or paused by the browser: look again on coming back.
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden || watch.busy || Date.now() - watch.last < 30000) return;
+    clearTimeout(watch.timer);
+    checkPrices();
+  });
 })();

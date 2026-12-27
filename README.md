@@ -152,9 +152,14 @@ tier lists (see "After a game patch" below).
 Two ways, both free:
 
 - **A website (recommended).** The repository includes `.github/workflows/site.yml`. On GitHub, it runs every
-  hour at 27 minutes past: it downloads the new hours of GGG's public exchange history, rebuilds the page and
+  hour at 30 minutes past: it downloads the new hours of GGG's public exchange history, rebuilds the page and
   publishes it on GitHub Pages. Friends just open the address, on a PC or a phone; nothing runs on anyone's PC.
-  On the website the two PC-only buttons are hidden, and the page checks a tiny `stamp.js` every 5 minutes and
+  GitHub often starts its hourly run late or skips it, so the site owner's PC also presses "Run workflow" at 30
+  past (`tools/nudge_site.py`, turned on with auto refresh), and a late scheduled run that finds the site
+  already has the newest hour stops early instead of publishing the same prices again. To refresh by hand,
+  the owner can press "Run workflow" on the repository's Actions tab: only accounts that can change the
+  repository see that button. On the website the two PC-only buttons are hidden, and the page checks a tiny `stamp.js` (every minute from
+  30 to 45 past the hour, every 5 minutes otherwise, and whenever you switch back to its tab) and
   only downloads new prices when they changed. It asks for that hour's copy by name (`prices.js?v=<stamp>`),
   so other tabs and reloads in the same hour reuse the browser's cached file. Everything a friend enters stays
   in their own browser. The page
@@ -176,7 +181,7 @@ and asking for an hour before it's out gets a "not found" answer that GGG's netw
 Live prices (the exchange's current offers) are only visible in the game.
 
 **`Turn on auto refresh.cmd`** sets up a Windows scheduled task for your user ("POE2 Exchange
-Planner\Refresh prices") that downloads each new hour at 27 minutes past, using Python without a window,
+Planner\Refresh prices") that downloads each new hour at 30 minutes past, using Python without a window,
 so nothing pops up while you play. An open page picks the new prices up within a minute. Each run adds a
 line to `tools/refresh.log`. **`Turn off auto refresh.cmd`** removes the task.
 
