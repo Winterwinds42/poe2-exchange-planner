@@ -73,7 +73,7 @@
     return { w: w, h: h, g: out };
   }
 
-  var MIN_SCORE = 10;             // below this, the tab isn't in the picture (true fits score about 15)
+  var MIN_SCORE = 12;             // below this, the tab isn't in the picture (true fits score about 25, no tab about 0)
   var MIN_COVERAGE = 0.9;         // detect(): the right tab shows ~100% of its slot frames, others at most ~85%
 
   /** Every k-th slot: enough for the quick passes of the search. */
@@ -81,15 +81,17 @@
 
   /**
    * Quick fit score for one scale and offset (in the pixels of G). Every slot is a dark square inside a
-   * thin frame, on a lighter panel. So: brightness just outside each square (panel and frames) minus
-   * brightness just inside it (the dark slot background, before the icon starts), at `per` points per
-   * side. Values are capped at 60 so white digits and bright icons don't dominate.
+   * thin, lighter frame. So: brightness on the frame just outside each square minus brightness just
+   * inside it (the dark slot background, before the icon starts), at `per` points per side. Values are
+   * capped at 60 so white digits and bright icons don't dominate.
+   * The outside points sit on the frame itself, not on the panel beyond it: since patch 1.0.1 the
+   * currency tab's panel is dark carved art, about as dark as the slots, so only the frame stands out.
    */
   function quickScore(G, slots, s, ox, oy, per) {
     var w = G.w, h = G.h, g = G.g, out = 0, ins = 0, n = 0;
     for (var k = 0; k < slots.length; k++) {
       var sl = slots[k], x0 = ox + s * sl.x, y0 = oy + s * sl.y, bx = box(sl, s), zw = bx.w, zh = bx.h;
-      var a = bx.base * 0.08, b = bx.base * 0.07;           // 8% inside, 7% outside
+      var a = bx.base * 0.08, b = bx.base * 0.03;           // 8% inside, 3% outside (on the frame)
       for (var t = 1; t <= per; t++) {
         var c = zw * t / (per + 1), e = zh * t / (per + 1);
         var pin = [x0 + c, y0 + a, x0 + c, y0 + zh - a, x0 + a, y0 + e, x0 + zw - a, y0 + e];
@@ -116,18 +118,18 @@
   }
 
   /**
-   * Steady fit score: like quickScore but averaged over bands (6, 9 and 12% inside; 5, 8 and 11%
-   * outside) at 11 points per side, between pixels. It has a flat top a few pixels wide instead of
-   * jittery spikes, so the middle of that top is a reliable answer.
+   * Steady fit score: like quickScore but averaged over bands (6, 9 and 12% inside; 2, 3 and 4%
+   * outside, on the frame) at 11 points per side, between pixels. It has a flat top a few pixels wide
+   * instead of jittery spikes, so the middle of that top is a reliable answer.
    */
   function bandScore(G, slots, s, ox, oy) {
-    var out = 0, ins = 0, n = 0, depths = [0.06, 0.09, 0.12];
+    var out = 0, ins = 0, n = 0, depths = [0.06, 0.09, 0.12], outside = [0.02, 0.03, 0.04];
     for (var k = 0; k < slots.length; k++) {
       var sl = slots[k], x0 = ox + s * sl.x, y0 = oy + s * sl.y, bx = box(sl, s), zw = bx.w, zh = bx.h;
       for (var t = 1; t < 12; t++) {
         var c = zw * t / 12, e = zh * t / 12;
         for (var d = 0; d < 3; d++) {
-          var a = bx.base * depths[d], b = bx.base * (depths[d] - 0.01);
+          var a = bx.base * depths[d], b = bx.base * outside[d];
           var v = [at(G, x0 + c, y0 - b), at(G, x0 + c, y0 + a), at(G, x0 + c, y0 + zh + b), at(G, x0 + c, y0 + zh - a),
                    at(G, x0 - b, y0 + e), at(G, x0 + a, y0 + e), at(G, x0 + zw + b, y0 + e), at(G, x0 + zw - a, y0 + e)];
           for (var p = 0; p < 8; p += 2) {

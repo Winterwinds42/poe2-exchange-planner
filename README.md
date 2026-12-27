@@ -227,7 +227,9 @@ The picture stays on the page: it isn't saved or sent anywhere.
    currency, Abyss, Breach, Essence, Delirium and Ritual tabs, and the Runes tab's 5 pages). On screen,
    a slot sits at offset + scale x position. For a full-screen screenshot the scale is about the screen
    height divided by 1600 (1.35 on a 2160-pixel screen), and a search nudges scale and offset until every
-   slot lines up as a dark square with a lighter edge. For a snip it scans the whole picture; only the
+   slot lines up as a dark square with a lighter edge. It compares the thin frame itself with the
+   inside, not the panel around it: patch 1.0.1 made the currency tab's panel dark carved art, and the
+   frames are what still stand out. For a snip it scans the whole picture; only the
    slots need to be in it. It tries every layout quickly, fits the three best properly and keeps the
    winner, but only if at least 9 in 10 of its slot frames really are in the picture. The right tab
    shows all of them, a wrong one at most about 85%, so a page it doesn't know (like Breach's Wombgifts)

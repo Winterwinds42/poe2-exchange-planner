@@ -64,6 +64,17 @@ for (const tab of Object.keys(TRUTH)) {
   });
 }
 
+test('recognises the currency tab with the art from patch 1.0.1 among all tabs',
+     { skip: !existsSync(new URL('./fixtures/currency-tab-101-2160.png', here)) && 'needs the screenshot crops in tests/fixtures' }, () => {
+  const img = readPng(new URL('./fixtures/currency-tab-101-2160.png', here));
+  for (const hint of [{ s: 1.35 }, null]) {
+    const d = R.detect(img, LAYOUTS, hint);
+    assert.equal(d.id, 'currency');
+    assert.ok(d.fit.score >= R.MIN_SCORE, 'score ' + d.fit.score);
+    assert.ok(d.coverage >= R.MIN_COVERAGE, 'coverage ' + d.coverage);
+  }
+});
+
 test('another tab is never accepted for this one: too few of its slot frames line up',
      { skip: !existsSync(new URL('./fixtures/runes-tab-2160.png', here)) && 'needs the screenshot crops in tests/fixtures' }, () => {
   const img = readPng(new URL('./fixtures/runes-tab-2160.png', here));

@@ -59,6 +59,33 @@ test('a picture without the tab is rejected', OPT, () => {
   assert.ok(!(t.score >= R.MIN_SCORE), 'score ' + t.score);
 });
 
+// Patch 1.0.1 redrew the currency tab: same slot positions, but dark carved art around the slots instead of
+// a flat grey panel, so only the thin frames stand out. A snip of just the stash at 3840x2160, 26 Dec 2026.
+const FIX101 = new URL('./fixtures/currency-tab-101-2160.png', here);
+const OPT101 = { skip: !existsSync(FIX101) && 'needs the screenshot crops in tests/fixtures' };
+const TRUTH101 = {
+  'Orb of Transmutation': 61, 'Greater Orb of Transmutation': 48, 'Orb of Augmentation': 46, 'Greater Orb of Augmentation': 60,
+  'Perfect Orb of Augmentation': 3, 'Regal Orb': 12, 'Greater Regal Orb': 5, 'Exalted Orb': 295, 'Greater Exalted Orb': 1,
+  'Chaos Orb': 34, 'Greater Chaos Orb': 2, 'Orb of Alchemy': 39, 'Vaal Orb': 45, 'Orb of Annulment': 3, 'Divine Orb': 21,
+  "Lesser Jeweller's Orb": 73, "Greater Jeweller's Orb": 4, "Perfect Jeweller's Orb": 1, "Artificer's Orb": 17,
+  "Arcanist's Etcher": 7, "Armourer's Scrap": 2, "Blacksmith's Whetstone": 24, "Glassblower's Bauble": 2,
+  "Gemcutter's Prism": 12, 'Scroll of Wisdom': 1872, 'Regal Shard': 4, 'Chance Shard': 8, "Artificer's Shard": 6
+};
+
+test('finds and reads the currency tab with the art from patch 1.0.1', OPT101, () => {
+  const pic = readPng(FIX101);
+  for (const hint of [{ s: 1.35 }, null]) {
+    const t = R.find(pic, slots, hint);
+    assert.ok(t.score >= R.MIN_SCORE, 'score ' + t.score);
+    assert.ok(R.coverage(pic, slots, t) >= R.MIN_COVERAGE, 'coverage');
+    const res = R.readTab(pic, slots, t, digits);
+    const wrong = res.filter(r => r.value !== (TRUTH101[slots.find(s => s.id === r.id).name] || 0))
+      .map(r => slots.find(s => s.id === r.id).name + ' read ' + r.text);
+    assert.deepEqual(wrong, []);
+    assert.ok(res.every(r => r.sure >= 0.35), 'nothing flagged for checking');
+  }
+});
+
 test('learning a corrected number adds its digit shapes', OPT, () => {
   const t = R.find(img, slots, { s: 1.35 });
   const wis = slots.find(s => s.name === 'Scroll of Wisdom');
